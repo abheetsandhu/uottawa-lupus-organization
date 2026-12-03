@@ -89,3 +89,33 @@
 #team .member-flip:hover .flip-front img{transform:none}
 #team .member-static .flip-front{transition:none}
 @media(prefers-reduced-motion:reduce){#team .flip-front,#team .flip-back{transition:none!important}}
+
+/* Bilingual featured fundraiser */
+#events .bake-sale-upcoming{max-width:100%;padding:0;background:transparent;border:0;text-align:left}
+#events .bake-sale-upcoming>h3{text-align:center;margin:0 0 22px}
+#events .bake-sale-card{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);border:1px solid #e7ddec;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 12px 32px #4b1e6410}
+#events .bake-sale-visual{background:#59417c;position:relative;overflow:hidden;padding:34px 24px;min-height:400px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;gap:10px}
+#events .bake-sale-kicker{font-size:.68rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+#events .bake-sale-art{font-size:3rem;line-height:1.2}
+#events .bake-sale-day{font-size:.84rem;letter-spacing:.12em;color:#f2db91;display:flex;flex-direction:column;align-items:center;line-height:1.05}
+#events .bake-sale-day strong{font-family:Poppins,sans-serif;font-size:clamp(3rem,6vw,5rem);font-weight:700}
+#events .bake-sale-visual-title{font-family:Poppins,sans-serif;font-size:clamp(1.6rem,3vw,2.5rem);font-weight:700;line-height:1.15}
+#events .bake-sale-visual-subtitle{font-size:1rem;color:#f0dfef}
+#events .bake-sale-visual-note{font-size:.78rem;color:#e8d9ef;margin-top:12px}
+#events .bake-sale-content{padding:clamp(20px,3vw,34px);text-align:left}
+#events .bake-sale-content h3{font-size:clamp(1.4rem,2.5vw,2rem);text-align:left;margin:5px 0}
+#events .bake-sale-content p{font-size:.95rem;text-align:left;margin:0 0 15px}
+#events .bake-sale-content .bake-sale-french-title{color:#7c6688;font-size:.9rem;margin:0 0 18px}
+#events .bake-sale-details{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}
+#events .bake-sale-details div{background:#f8f3fb;border-radius:10px;padding:10px 12px}
+#events .bake-sale-details dt{font-size:.7rem;font-weight:700;color:#70498a;letter-spacing:.05em;text-transform:uppercase}
+#events .bake-sale-details dd{font-size:.9rem;margin:2px 0 0;color:#35213f;font-weight:600;line-height:1.4}
+#events .bake-sale-content h4{color:#54276b;font-size:.9rem;margin:18px 0 10px}
+#events .bake-sale-sponsors{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:20px}
+#events .bake-sale-sponsors span{font-size:.82rem;font-weight:600;border:1px solid #e7ddec;color:#54276b;border-radius:20px;padding:6px 11px}
+#events .bake-sale-fr{border-top:1px solid #e7ddec;border-bottom:1px solid #e7ddec;padding:12px 0;margin:15px 0}
+#events .bake-sale-fr summary{cursor:pointer;color:#54276b;font-size:.9rem;font-weight:700}
+#events .bake-sale-fr p{margin:12px 0 0}
+#events .bake-sale-social{display:inline-block;color:#54276b;font-weight:600;text-underline-offset:3px;font-size:.9rem}
+@media(max-width:760px){#events .bake-sale-card{grid-template-columns:1fr}#events .bake-sale-visual{min-height:280px;padding:24px}#events .bake-sale-details{grid-template-columns:1fr 1fr}}
+@media(max-width:390px){#events .bake-sale-details{grid-template-columns:1fr}}
