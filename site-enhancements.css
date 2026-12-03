@@ -75,3 +75,17 @@
 #team .member-static .member-flip{cursor:default}
 #team .member-static .member-flip:hover .flip-front img{transform:none}
 @media(max-width:600px){#team .flip-back{padding:11px}#team .flip-back-role{margin-bottom:10px}#team .flip-back .flip-major-long{font-size:.7rem;line-height:1.2}}
+
+/* Rotate faces independently and switch visibility halfway through the flip.
+   Never rely solely on composited backface visibility for nested captions. */
+#team .member-flip{perspective:1100px;isolation:isolate}
+#team .flip-inner,#team .member-flip[aria-expanded=true] .flip-inner{transform:none;transform-style:flat;transition:none;perspective:1100px}
+#team .flip-front,#team .flip-back{backface-visibility:hidden;-webkit-backface-visibility:hidden;transform-origin:center center;transition:transform .56s ease-in-out,visibility 0s linear .28s;pointer-events:none}
+#team .flip-front{transform:rotateY(0deg);visibility:visible}
+#team .flip-back{transform:rotateY(-180deg);visibility:hidden}
+#team .member-flip[aria-expanded=true] .flip-front{transform:rotateY(180deg);visibility:hidden}
+#team .member-flip[aria-expanded=true] .flip-back{transform:rotateY(0deg);visibility:visible}
+#team .flip-front .flip-caption,#team .flip-front .flip-icon,#team .flip-front img,#team .flip-front::after{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+#team .member-flip:hover .flip-front img{transform:none}
+#team .member-static .flip-front{transition:none}
+@media(prefers-reduced-motion:reduce){#team .flip-front,#team .flip-back{transition:none!important}}
