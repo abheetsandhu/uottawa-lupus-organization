@@ -20,3 +20,26 @@ buttons[0].parentElement.hidden=false;apply("all");
 setup(document.getElementById("team"),"data-team-filter","data-team-department","[data-team-status]","team member");
 setup(document.getElementById("science-fridays"),"data-science-filter","data-science-topic","[data-science-status]","Science Friday");
 }());
+
+/* Team cards are actual buttons, so touch, mouse and keyboard all toggle the same state. */
+(function(){
+ const root=document.getElementById("team");
+ if(!root)return;
+ const buttons=Array.from(root.querySelectorAll(".member-flip"));
+ function setCard(button,expanded){
+   button.setAttribute("aria-expanded",String(expanded));
+   const front=button.querySelector(".flip-front"),back=button.querySelector(".flip-back");
+   front.setAttribute("aria-hidden",String(expanded));
+   back.setAttribute("aria-hidden",String(!expanded));
+   const name=button.querySelector(".member-name").textContent;
+   const role=button.querySelector(".member-role").textContent;
+   const fields=Array.from(back.querySelectorAll(".flip-field-value")).map(el=>el.textContent);
+   button.setAttribute("aria-label",expanded?name+", Year: "+fields[0]+", Major or program: "+fields[1]+". Flip back.":name+", "+role+". View academic details.");
+ }
+ buttons.forEach(button=>{
+   setCard(button,false);
+   button.addEventListener("click",()=>setCard(button,button.getAttribute("aria-expanded")!=="true"));
+   button.addEventListener("keydown",event=>{if(event.key==="Escape"&&button.getAttribute("aria-expanded")==="true"){setCard(button,false);event.preventDefault();}});
+ });
+ root.querySelectorAll("[data-team-filter]").forEach(filter=>filter.addEventListener("click",()=>buttons.forEach(button=>{if(button.closest(".flip-card").hidden)setCard(button,false);})));
+}());
