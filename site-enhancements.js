@@ -25,7 +25,7 @@ setup(document.getElementById("science-fridays"),"data-science-filter","data-sci
 (function(){
  const root=document.getElementById("team");
  if(!root)return;
- const buttons=Array.from(root.querySelectorAll(".member-flip"));
+ const buttons=Array.from(root.querySelectorAll("button.member-flip"));
  function setCard(button,expanded){
    button.setAttribute("aria-expanded",String(expanded));
    const front=button.querySelector(".flip-front"),back=button.querySelector(".flip-back");
@@ -34,7 +34,7 @@ setup(document.getElementById("science-fridays"),"data-science-filter","data-sci
    const name=button.querySelector(".member-name").textContent;
    const role=button.querySelector(".member-role").textContent;
    const fields=Array.from(back.querySelectorAll(".flip-field-value")).map(el=>el.textContent);
-   button.setAttribute("aria-label",expanded?name+", Year: "+fields[0]+", Major or program: "+fields[1]+". Flip back.":name+", "+role+". View academic details.");
+   button.setAttribute("aria-label",expanded?name+", "+role+", Year: "+fields[0]+", Major or program: "+fields[1]+". Flip back.":name+", "+role+". View academic details.");
  }
  buttons.forEach(button=>{
    setCard(button,false);

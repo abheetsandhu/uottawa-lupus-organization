@@ -64,3 +64,14 @@
 @media(max-width:600px){#team .member-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#team.team-directory{width:calc(100% - 16px);padding:15px}#team .flip-caption{padding:10px}#team .flip-icon{opacity:1;top:7px;right:7px;width:26px;height:26px}#team .flip-back{padding:12px}}
 @media(max-width:380px){#team .member-flip{aspect-ratio:4/5;min-height:190px}#team .flip-back{padding:10px;gap:2px}#team .flip-field-value{font-size:.73rem}#team .flip-back-name{font-size:.84rem}#team .flip-back-kicker{font-size:.59rem}}
 @media(prefers-reduced-motion:reduce){#team .flip-inner,#team .flip-front img,#team .flip-icon{transition:none!important}}
+
+/* Minimal back face, matching the supplied purple and gold reference. */
+#team .flip-back{background:#4b1e64;box-shadow:none;justify-content:flex-end;align-items:flex-start;gap:0;padding:clamp(12px,1.05vw,18px);font-family:Inter,Arial,sans-serif;text-align:left}
+#team .flip-back-name{font-family:inherit;font-size:clamp(.92rem,1.13vw,1.17rem);font-weight:700;line-height:1.3;color:#fff;margin:0 0 3px}
+#team .flip-back-role{font-size:clamp(.77rem,.93vw,1rem);font-weight:400;line-height:1.35;color:#dfcde9;margin:0 0 clamp(9px,1.3vw,18px);overflow-wrap:anywhere}
+#team .flip-back .flip-year{font-size:clamp(.8rem,.95vw,1rem);font-weight:700;line-height:1.3;color:#e4c65d;margin:0 0 4px}
+#team .flip-back .flip-major{font-size:clamp(.78rem,.95vw,1rem);line-height:1.4;font-weight:400;color:#efe5f3;margin:0}
+#team .flip-back .flip-major-long{font-size:clamp(.69rem,.82vw,.89rem);line-height:1.25}
+#team .member-static .member-flip{cursor:default}
+#team .member-static .member-flip:hover .flip-front img{transform:none}
+@media(max-width:600px){#team .flip-back{padding:11px}#team .flip-back-role{margin-bottom:10px}#team .flip-back .flip-major-long{font-size:.7rem;line-height:1.2}}
