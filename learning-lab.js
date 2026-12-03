@@ -1,14 +1,55 @@
 (()=>{'use strict';
 const fr=window.uoloLanguage==='fr', tr=window.uoloT|| (s=>s); const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
-const niams='https://www.niams.nih.gov/health-topics/lupus';
 const organs={
-brain:['01','Brain & nervous system','Lupus can affect the nervous system. Some people experience difficulty concentrating, memory changes or other neurological symptoms.',niams,'NIAMS'],
-lungs:['02','Lungs','Lupus-related inflammation can affect the lungs or their lining. Symptoms may include pain with breathing or shortness of breath.',niams,'NIAMS'],
-heart:['03','Heart & circulation','Inflammation may affect tissues around the heart, and people with lupus can face cardiovascular complications.',niams,'NIAMS'],
-kidneys:['04','Kidneys','Lupus nephritis is inflammation of the kidneys. Kidney involvement may be silent, making routine urine and blood tests important.','https://www.lupuscanada.org/kidney-disease-and-lupus/','Lupus Canada'],
-skin:['05','Skin','Lupus may cause rashes, including a rash across the cheeks and nose. Some people are sensitive to sunlight.','https://www.lupuscanada.org/lupus-and-skin-diseases/','Lupus Canada'],
-joints:['06','Joints & muscles','Inflammation can cause joint pain, stiffness or swelling. Muscle pain can also occur.',niams,'NIAMS'],
-blood:['07','Blood cells','Lupus can affect blood cells, including red and white blood cells or platelets. Blood tests help healthcare teams monitor these changes.',niams,'NIAMS']
+  "brain": [
+    "01",
+    "Brain & nervous system",
+    "Lupus may affect the nervous system. Some people have trouble recalling information or finding words, sometimes called lupus fog.",
+    "https://www.lupuscanada.org/the-nervous-system-and-lupus/",
+    "Lupus Canada"
+  ],
+  "lungs": [
+    "02",
+    "Lungs",
+    "Lupus can affect the lungs, including inflammation around them (pleurisy). Chest pain that worsens when breathing in is one possible symptom.",
+    "https://www.lupuscanada.org/lupus-faq/",
+    "Lupus Canada"
+  ],
+  "heart": [
+    "03",
+    "Heart & circulation",
+    "Lupus-related inflammation can damage blood vessels over time and increase the risk of cardiovascular disease.",
+    "https://www.lupuscanada.org/lupus-and-heart-health/",
+    "Lupus Canada"
+  ],
+  "kidneys": [
+    "04",
+    "Kidneys",
+    "Lupus nephritis is kidney inflammation. It may develop without noticeable symptoms, so regular blood and urine tests are important.",
+    "https://www.lupuscanada.org/kidney-disease-and-lupus/",
+    "Lupus Canada"
+  ],
+  "skin": [
+    "05",
+    "Skin",
+    "Lupus can cause a variety of skin rashes, including lesions on the face. Sunlight may trigger or worsen skin symptoms.",
+    "https://www.lupuscanada.org/lupus-and-skin-diseases/",
+    "Lupus Canada"
+  ],
+  "joints": [
+    "06",
+    "Joints & muscles",
+    "Lupus may affect the joints and muscles. Joint pain can occur with swelling, warmth or redness.",
+    "https://www.lupuscanada.org/lupus-faq/",
+    "Lupus Canada"
+  ],
+  "blood": [
+    "07",
+    "Blood cells",
+    "Lupus can affect blood cell counts and clotting. Anemia can contribute to fatigue, and blood tests can help detect these changes.",
+    "https://www.lupuscanada.org/blood-disorders-in-lupus/",
+    "Lupus Canada"
+  ]
 };
 function selectOrgan(key){const d=organs[key];if(!d)return;$$('[data-organ]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.organ===key)));$('#organ-label').textContent=tr('Body system '+d[0]);$('#organ-title').textContent=tr(d[1]);$('#organ-copy').textContent=tr(d[2]);$('#organ-source').href=d[3];$('#organ-source').textContent=tr('Learn more from '+d[4]+' ↗');}
 $$('[data-organ]').forEach(x=>x.addEventListener('click',()=>selectOrgan(x.dataset.organ)));selectOrgan('brain');
