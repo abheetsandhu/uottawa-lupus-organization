@@ -10,7 +10,7 @@ function apply(value){
 let count=0;
 items.forEach(function(item){item.hidden=value!=="all"&&item.getAttribute(itemAttr)!==value;if(!item.hidden)count++;else if(item.tagName==="DETAILS")item.open=false;});
 buttons.forEach(function(button){button.setAttribute("aria-pressed",String(button.getAttribute(buttonAttr)===value));});
-if(status)status.textContent=count+" "+noun+(count===1?"":"s");
+if(status)status.textContent=window.uoloLanguage==="fr" ? count+" "+(noun==="team member"?(count===1?"membre":"membres"):(count===1?"vendredi scientifique":"vendredis scientifiques")) : count+" "+noun+(count===1?"":"s");
 const archive=root.querySelector(".science-archive-block");
 if(archive)archive.hidden=!Array.from(archive.querySelectorAll("["+itemAttr+"]")).some(function(item){return !item.hidden;});
 }
@@ -34,7 +34,7 @@ setup(document.getElementById("science-fridays"),"data-science-filter","data-sci
    const name=button.querySelector(".member-name").textContent;
    const role=button.querySelector(".member-role").textContent;
    const fields=Array.from(back.querySelectorAll(".flip-field-value")).map(el=>el.textContent);
-   button.setAttribute("aria-label",expanded?name+", "+role+", Year: "+fields[0]+", Major or program: "+fields[1]+". Flip back.":name+", "+role+". View academic details.");
+   button.setAttribute("aria-label",window.uoloLanguage==="fr"?(expanded?name+", "+role+", "+fields[0]+", "+fields[1]+". Retourner la carte.":name+", "+role+". Voir le profil scolaire."):expanded?name+", "+role+", Year: "+fields[0]+", Major or program: "+fields[1]+". Flip back.":name+", "+role+". View academic details.");
  }
  buttons.forEach(button=>{
    setCard(button,false);
@@ -43,3 +43,5 @@ setup(document.getElementById("science-fridays"),"data-science-filter","data-sci
  });
  root.querySelectorAll("[data-team-filter]").forEach(filter=>filter.addEventListener("click",()=>buttons.forEach(button=>{if(button.closest(".flip-card").hidden)setCard(button,false);})));
 }());
+
+if(window.uoloLanguage==="fr"){const note=document.querySelector("[data-science-language-note]");if(note)note.hidden=false;}
